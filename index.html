@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Phần mềm nhắc việc</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Quản lý cá nhân</p>
+      <h1>Phần mềm nhắc việc</h1>
+    </div>
+    <div class="header-actions">
+      <input id="importFile" class="visually-hidden" type="file" accept=".json,.csv,application/json,text/csv">
+      <button id="importData" class="ghost-button" type="button">Import file</button>
+      <button id="loadSampleData" class="ghost-button" type="button">Nạp dữ liệu mẫu</button>
+      <button id="exportData" class="ghost-button" type="button">Export backup</button>
+      <button id="clearData" class="danger-button" type="button">Xóa dữ liệu</button>
+      <button id="enableNotifications" class="primary-button" type="button">Bật nhắc tới hạn</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="tabs" aria-label="Khu vực chức năng">
+      <button class="tab active" type="button" data-tab="tasks">Nhắc việc</button>
+      <button class="tab" type="button" data-tab="calendar">Lịch công tác</button>
+      <button class="tab" type="button" data-tab="wellness">Ăn uống & gym</button>
+    </nav>
+
+    <section id="tasks" class="panel active" aria-labelledby="tasksTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="tasksTitle">Nhắc việc</h2>
+          <p>Tích “Đã xong” để ẩn khỏi danh sách đang làm.</p>
+        </div>
+        <div class="section-actions">
+          <input id="taskSearch" class="search" type="search" placeholder="Tìm dự án hoặc công việc">
+          <button id="toggleTaskForm" class="ghost-button" type="button" aria-expanded="false" aria-controls="taskFormPanel">Thêm việc</button>
+        </div>
+      </div>
+
+      <div id="taskList" class="list" aria-live="polite"></div>
+      <div id="taskFormPanel" class="form-panel" hidden>
+        <form id="taskForm" class="form-grid">
+          <label>
+            Tên dự án
+            <input id="projectName" required type="text" placeholder="Ví dụ: Nhà xưởng A">
+          </label>
+          <label>
+            Tên công việc
+            <input id="taskName" required type="text" placeholder="Ví dụ: Gửi báo giá">
+          </label>
+          <label>
+            Thời hạn
+            <input id="taskDeadline" required type="datetime-local">
+          </label>
+          <button class="primary-button" type="submit">Lưu việc</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="calendar" class="panel" aria-labelledby="calendarTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="calendarTitle">Lịch công tác</h2>
+          <p>Chọn ngày để xem lịch của thứ tương ứng; lịch được lưu cố định theo Thứ 2, Thứ 3, Thứ 4...</p>
+        </div>
+        <div class="toolbar">
+          <input id="calendarSearchDate" type="date" aria-label="Chọn ngày xem lịch">
+          <span id="calendarSelectedDay" class="weekday-badge">Thứ 2</span>
+          <input id="calendarSearchTime" type="time" aria-label="Tìm theo giờ">
+          <button id="toggleEventForm" class="ghost-button" type="button" aria-expanded="false" aria-controls="eventFormPanel">Thêm lịch</button>
+        </div>
+      </div>
+
+      <div id="calendarView" class="calendar-view"></div>
+      <div id="eventFormPanel" class="form-panel" hidden>
+        <form id="eventForm" class="form-grid">
+          <label>
+            Tiêu đề
+            <input id="eventTitle" required type="text" placeholder="Ví dụ: Họp công trường">
+          </label>
+          <label>
+            Thứ
+            <select id="eventDay">
+              <option value="1">Thứ 2</option>
+              <option value="2">Thứ 3</option>
+              <option value="3">Thứ 4</option>
+              <option value="4">Thứ 5</option>
+              <option value="5">Thứ 6</option>
+              <option value="6">Thứ 7</option>
+              <option value="0">Chủ nhật</option>
+            </select>
+          </label>
+          <label>
+            Bắt đầu
+            <input id="eventStart" required type="time">
+          </label>
+          <label>
+            Kết thúc
+            <input id="eventEnd" required type="time">
+          </label>
+          <button class="primary-button" type="submit">Lưu lịch</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="wellness" class="panel" aria-labelledby="wellnessTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="wellnessTitle">Lịch ăn uống & tập gym</h2>
+          <p>Xây dựng theo tuần, tìm ngày là ra món ăn và bài tập.</p>
+        </div>
+        <div class="wellness-actions">
+          <input id="wellnessSearchDate" type="date" aria-label="Tìm lịch ăn tập theo ngày">
+          <button id="toggleWellnessForm" class="ghost-button" type="button" aria-expanded="false" aria-controls="wellnessFormPanel">Nhập / sửa lịch</button>
+        </div>
+      </div>
+
+      <div id="wellnessResult" class="list"></div>
+      <div id="wellnessFormPanel" class="wellness-form-panel" hidden>
+        <form id="wellnessForm" class="form-grid">
+          <label>
+            Ngày trong tuần
+            <select id="wellnessDay">
+              <option value="1">Thứ 2</option>
+              <option value="2">Thứ 3</option>
+              <option value="3">Thứ 4</option>
+              <option value="4">Thứ 5</option>
+              <option value="5">Thứ 6</option>
+              <option value="6">Thứ 7</option>
+              <option value="0">Chủ nhật</option>
+            </select>
+          </label>
+          <label>
+            Bữa sáng
+            <input id="breakfast" type="text" placeholder="Yến mạch, trứng...">
+          </label>
+          <label>
+            Bữa trưa
+            <input id="lunch" type="text" placeholder="Cơm gà, rau...">
+          </label>
+          <label>
+            Bữa tối
+            <input id="dinner" type="text" placeholder="Cá, salad...">
+          </label>
+          <label>
+            Bài tập gym
+            <input id="workout" type="text" placeholder="Ngực, lưng, chân...">
+          </label>
+          <button class="primary-button" type="submit">Lưu lịch tuần</button>
+        </form>
+      </div>
+      <div id="weeklyPlan" class="weekly-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js?v=14" defer></script>
+</body>
+</html>

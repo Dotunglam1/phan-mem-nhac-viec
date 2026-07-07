@@ -1,0 +1,46 @@
+{
+  "wellness": {
+    "1": {
+      "breakfast": "Yến mạch 80g, 3 trứng luộc, 1 quả chuối",
+      "lunch": "200g cơm, 200g ức gà, rau luộc, 1 quả cam",
+      "dinner": "200g cá hồi, 250g khoai lang, salad rau",
+      "workout": "Push-up 4x15, Diamond Push-up 3x12, Pike Push-up 3x10, Bench Dip (ghế) 3x15, Plank 3x60s"
+    },
+    "2": {
+      "breakfast": "2 lát bánh mì nguyên cám, 3 trứng ốp la, sữa không đường",
+      "lunch": "200g cơm, 200g thịt bò xào rau, canh cải",
+      "dinner": "200g ức gà áp chảo, 250g khoai lang, bông cải xanh",
+      "workout": "Superman 4x20, Reverse Snow Angel 3x15, Towel Row 3x15, Door Row 3x12, Side Plank 3x45s"
+    },
+    "3": {
+      "breakfast": "Sữa chua Hy Lạp, 80g yến mạch, táo",
+      "lunch": "200g cơm, 200g cá thu, rau cải luộc",
+      "dinner": "200g thịt bò, salad, 2 trứng luộc",
+      "workout": "Squat 4x20, Bulgarian Split Squat 3x12, Walking Lunge 3x20, Calf Raise 4x25, Hollow Hold 3x40s"
+    },
+    "4": {
+      "breakfast": "Yến mạch 80g, 3 trứng, 1 quả cam",
+      "lunch": "200g cơm, 200g thịt nạc, rau muống luộc",
+      "dinner": "200g cá basa, 250g khoai lang, bông cải xanh",
+      "workout": "Pike Push-up 4x12, Handstand Hold (tường) 3x30s, Mountain Climber 3x40, Bicycle Crunch 3x30, Leg Raise 3x15"
+    },
+    "5": {
+      "breakfast": "2 lát bánh mì nguyên cám, bơ đậu phộng, chuối",
+      "lunch": "200g cơm, 200g ức gà, rau cải xào",
+      "dinner": "200g tôm hấp, salad, 250g khoai lang",
+      "workout": "Burpee 4x12, Push-up 3x15, Squat Jump 3x15, Walking Lunge 3x20, Plank 3x60s"
+    },
+    "6": {
+      "breakfast": "Yến mạch 80g, sữa tươi không đường, 3 trứng",
+      "lunch": "200g cơm, 200g cá hồi, rau luộc",
+      "dinner": "200g thịt bò áp chảo, salad, 1 quả táo",
+      "workout": "Jumping Jack 3x60s, High Knee 3x45s, Mountain Climber 3x40, Russian Twist 3x30, Hollow Hold 3x45s"
+    },
+    "7": {
+      "breakfast": "Sữa chua Hy Lạp, yến mạch, chuối",
+      "lunch": "200g cơm, 200g ức gà, rau củ luộc",
+      "dinner": "200g cá hấp, salad, 2 trứng luộc",
+      "workout": "Stretching 20 phút, Yoga Flow 15 phút, Bird Dog 3x15, Dead Bug 3x15, Child's Pose 2x60s"
+    }
+  }
+}
